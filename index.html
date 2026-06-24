@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLife AI | Adaptive Student Management</title>
+    <link rel="stylesheet" href="/src/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="icon">🧠</span>
+                <h1>SmartLife AI</h1>
+            </div>
+            <nav>
+                <button class="nav-item active" data-tab="dashboard">📊 Dashboard</button>
+                <button class="nav-item" data-tab="tasks">📝 Tasks & Exams</button>
+                <button class="nav-item" data-tab="schedule">📅 My Schedule</button>
+            </nav>
+            <div class="pref-group">
+                <label>Daily Energy State</label>
+                <select id="energy-state">
+                    <option value="energetic">Energetic ⚡</option>
+                    <option value="normal" selected>Normal 😐</option>
+                    <option value="tired">Tired 😴</option>
+                    <option value="stressed">Stressed 😰</option>
+                </select>
+            </div>
+            <div class="pref-group">
+                <label>Sleep Schedule</label>
+                <div class="sleep-inputs">
+                    <input type="time" id="sleep-start" value="23:00">
+                    <span>to</span>
+                    <input type="time" id="sleep-end" value="07:00">
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <!-- Dashboard Tab -->
+            <section id="tab-dashboard" class="tab-content active">
+                <header class="content-header">
+                    <div class="header-flex">
+                        <div>
+                            <h2>Hello, Student! ✨</h2>
+                            <p>Your cognitive companion is ready.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button id="dashboard-plan-btn" class="btn-glow">✨ AI Plan My Day</button>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="ai-welcome-card" class="glass ai-welcome">
+                    <div class="ai-welcome-content">
+                        <span class="ai-badge">✨ AI POWERED</span>
+                        <h2>Ready to optimize your day?</h2>
+                        <p>SmartLife AI uses advanced cognitive modeling to build a schedule that respects your mental energy and prevents burnout.</p>
+                        <button id="welcome-plan-btn" class="btn-glow">✨ Generate My First AI Plan</button>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card glass">
+                        <h3>Productivity</h3>
+                        <div class="metric-value" id="prod-score">0%</div>
+                        <div class="metric-trend">Steady focus</div>
+                    </div>
+                    <div class="metric-card glass">
+                        <h3>Cognitive Load</h3>
+                        <div class="metric-value" id="load-score">0</div>
+                        <div class="metric-trend" id="load-status">Optimal</div>
+                    </div>
+                    <div class="metric-card glass">
+                        <h3>Burnout Risk</h3>
+                        <div class="status-pill" id="burnout-pill">Low</div>
+                        <div class="metric-trend">Predictive</div>
+                    </div>
+                    <div class="metric-card glass">
+                        <h3>Balance</h3>
+                        <div class="metric-value" id="balance-score">0%</div>
+                        <div class="metric-trend">Work/Life</div>
+                    </div>
+                    <div class="metric-card glass">
+                        <h3>Completion</h3>
+                        <div class="metric-value" id="completion-score">0%</div>
+                        <div class="metric-trend">Tasks done</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-row">
+                    <div id="ai-intelligence-panel" class="glass hidden">
+                        <h3>🧠 AI Decision Logic</h3>
+                        <div id="explanation-list" class="explanation-list"></div>
+                    </div>
+
+                    <div id="ai-strategy-panel" class="glass hidden">
+                        <h3>📖 AI Study Strategy</h3>
+                        <p id="ai-strategy-text" class="strategy-text"></p>
+                    </div>
+                </div>
+
+                <div class="dashboard-row">
+                    <div id="ai-practice-panel" class="glass hidden">
+                        <h3>🧪 AI Practice Suggestions</h3>
+                        <div id="practice-list" class="practice-list"></div>
+                    </div>
+                    
+                    <div id="cognitive-heatmap" class="glass">
+                        <h3>🔥 Cognitive Heatmap</h3>
+                        <div class="heatmap-container" id="heatmap-grid">
+                            <!-- Heatmap squares will appear here -->
+                        </div>
+                        <p class="heatmap-label">Visualizing mental effort across the day</p>
+                    </div>
+                </div>
+
+                <div id="ai-insight-panel" class="glass hidden">
+                    <h3>💬 Weekly AI Insight</h3>
+                    <p id="ai-report-text" class="report-text"></p>
+                </div>
+
+                <div id="burnout-alert" class="alert hidden">
+                    <span class="alert-icon">🌱</span>
+                    <div class="alert-text">
+                        <strong>Burnout Forecasted</strong>
+                        <p>Your mental load is peaking. Consider a recovery day.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Tab -->
+            <section id="tab-tasks" class="tab-content">
+                <header class="content-header">
+                    <h2>Task & Goal Inventory</h2>
+                    <p>Decompose your goals into manageable focus blocks.</p>
+                </header>
+
+                <div class="task-form-container glass">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>What's the goal?</label>
+                            <input type="text" id="task-name" placeholder="e.g. Master Calculus">
+                        </div>
+                        <div class="input-group">
+                            <label>Type</label>
+                            <select id="task-category">
+                                <option value="exam">📖 Exam Prep</option>
+                                <option value="assignment">✍️ Assignment</option>
+                                <option value="sports">🏃 Physical Activity</option>
+                                <option value="skill">💡 Skill Acquisition</option>
+                                <option value="personal">🌱 Recovery / Personal</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Deadline</label>
+                            <input type="date" id="task-deadline">
+                        </div>
+                        <div class="input-group">
+                            <label>Intensity</label>
+                            <select id="task-difficulty">
+                                <option value="1">Light Focus</option>
+                                <option value="2" selected>Moderate Focus</option>
+                                <option value="3">Deep Focus</option>
+                            </select>
+                        </div>
+                        <div id="syllabus-group" class="input-group">
+                            <label>Chapters / Blocks</label>
+                            <input type="number" id="task-syllabus" value="1" min="1">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button id="add-task-btn" class="btn-primary">Add to Inventory</button>
+                        <div class="templates">
+                            <button class="template-btn" data-type="study">📖 Deep Work</button>
+                            <button class="template-btn" data-type="rest">🌱 Recovery</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inventory glass">
+                    <h3>Current Load</h3>
+                    <div id="inventory-list"></div>
+                    <div class="inventory-actions">
+                        <div class="pref-inputs">
+                            <div class="input-group">
+                                <label>Daily Capacity (Hrs)</label>
+                                <input type="number" id="pref-hours" value="8" min="1" max="16">
+                            </div>
+                            <div class="input-group">
+                                <label>Energy State</label>
+                                <select id="energy-state">
+                                    <option value="high">⚡ High Energy</option>
+                                    <option value="moderate" selected>⚖️ Moderate</option>
+                                    <option value="low">🧘 Low Energy</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Sleep Window</label>
+                                <div class="time-range">
+                                    <input type="time" id="sleep-start" value="23:00">
+                                    <span>to</span>
+                                    <input type="time" id="sleep-end" value="07:00">
+                                </div>
+                            </div>
+                        </div>
+                        <button id="generate-schedule-btn" class="btn-glow">✨ AI Plan My Day</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Schedule Tab -->
+            <section id="tab-schedule" class="tab-content">
+                <header class="content-header">
+                    <div class="header-flex">
+                        <div>
+                            <h2>Your Optimized Timeline</h2>
+                            <p>Adaptive scheduling based on your energy levels.</p>
+                        </div>
+                        <div class="view-switcher">
+                            <button class="view-btn active" data-view="calendar">📅 Calendar</button>
+                            <button class="view-btn" data-view="todo">📝 Todo List</button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Calendar View -->
+                <div id="view-calendar" class="schedule-view active">
+                    <div class="calendar-container glass">
+                        <div class="calendar-header">
+                            <div class="time-col-header">Time</div>
+                            <div class="day-col-header">Today</div>
+                        </div>
+                        <div class="calendar-grid-wrapper">
+                            <div id="calendar-grid" class="calendar-grid">
+                                <!-- Time slots and tasks will be rendered here -->
+                                <div id="current-time-indicator" class="time-indicator"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Todo View -->
+                <div id="view-todo" class="schedule-view">
+                    <div class="todo-container glass">
+                        <div id="todo-list" class="todo-list">
+                            <p class="empty-msg">No tasks scheduled yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Rescheduling -->
+    <div id="reschedule-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <h3>Task Missed?</h3>
+            <p>Don't worry, SmartLife AI will re-allocate this task to your next available slot.</p>
+            <div class="modal-actions">
+                <button id="confirm-reschedule" class="btn-primary">Re-Optimize Now</button>
+                <button id="close-modal" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/script.js"></script>
+
+    <!-- Floating AI Assistant -->
+    <div id="ai-assistant-fab" class="ai-fab">
+        <span class="ai-icon">✨</span>
+        <div class="ai-menu glass hidden">
+            <div class="ai-menu-header">AI Assistant</div>
+            <button id="ai-gen-quiz-btn" class="ai-menu-item">📝 Generate Practice Quiz</button>
+            <button id="ai-study-tips-btn" class="ai-menu-item">💡 Get Study Tips</button>
+            <button id="ai-plan-day-fab-btn" class="ai-menu-item highlight">✨ Plan My Day</button>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="modal hidden">
+        <div class="modal-content glass quiz-content">
+            <div id="quiz-header">
+                <h3>AI Practice Quiz</h3>
+                <p id="quiz-subject"></p>
+            </div>
+            <div id="quiz-body">
+                <!-- Quiz questions will appear here -->
+            </div>
+            <div class="modal-actions">
+                <button id="close-quiz-btn" class="btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

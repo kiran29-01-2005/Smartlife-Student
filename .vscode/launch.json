@@ -1,0 +1,70 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "pwa-node",
+      "request": "launch",
+      "name": "Run SmartLife AI (Open Maximized)",
+      "runtimeExecutable": "npm",
+      "windows": {
+        "runtimeExecutable": "npm.cmd"
+      },
+      "runtimeArgs": ["run", "dev"],
+      "skipFiles": ["<node_internals>/**"],
+      "console": "integratedTerminal",
+      "preLaunchTask": "install dependencies",
+      "serverReadyAction": {
+        "pattern": "SmartLife AI Server running on http://localhost:([0-9]+)",
+        "uriFormat": "http://localhost:%s",
+        "action": "startDebugging",
+        "name": "Launch Chrome Browser (Maximized)"
+      },
+      "env": {
+        "NODE_ENV": "development"
+      }
+    },
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Launch Chrome Browser (Maximized)",
+      "url": "http://localhost:3000",
+      "runtimeArgs": [
+        "--start-maximized",
+        "--start-fullscreen"
+      ],
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "type": "msedge",
+      "request": "launch",
+      "name": "Launch Microsoft Edge (Maximized)",
+      "url": "http://localhost:3000",
+      "runtimeArgs": [
+        "--start-maximized",
+        "--start-fullscreen"
+      ],
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "type": "pwa-node",
+      "request": "launch",
+      "name": "Run SmartLife AI (Open Default Browser)",
+      "runtimeExecutable": "npm",
+      "windows": {
+        "runtimeExecutable": "npm.cmd"
+      },
+      "runtimeArgs": ["run", "dev"],
+      "skipFiles": ["<node_internals>/**"],
+      "console": "integratedTerminal",
+      "preLaunchTask": "install dependencies",
+      "serverReadyAction": {
+        "pattern": "SmartLife AI Server running on http://localhost:([0-9]+)",
+        "uriFormat": "http://localhost:%s",
+        "action": "openExternally"
+      },
+      "env": {
+        "NODE_ENV": "development"
+      }
+    }
+  ]
+}
